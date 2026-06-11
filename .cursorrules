@@ -1,0 +1,76 @@
+# Barbería Web - Reglas Globales de Desarrollo y Agentes (.cursorrules)
+
+Este archivo define el estándar técnico, las políticas de seguridad y las reglas de orquestación de agentes actualizadas a junio de 2026. Todos los agentes (Antigravity, Cursor, etc.) deben seguir estas directivas.
+
+---
+
+## 1. Stack Tecnológico (Versiones Estables - Junio 2026)
+
+*   **Framework**: Next.js v16.2+ (App Router).
+*   **Lenguaje**: TypeScript (Modo Estricto: `strict: true` en tsconfig).
+*   **Base de datos y Auth**: Supabase (utilizando `@supabase/ssr` v0.10.x para el servidor y `@supabase/supabase-js` v2.107.x en el cliente).
+*   **Estilos**: CSS Vanilla (CSS Modules para componentes, CSS global en `app/globals.css` para tokens de diseño). **NO utilizar TailwindCSS** a menos que sea pedido explícitamente.
+*   **Pruebas**: Vitest v4.1.x.
+*   **IA de Cliente/Agente**: Vercel AI SDK v6.x (con soporte para `ToolLoopAgent` para invocaciones estructuradas).
+
+---
+
+## 2. Prevención de Errores e Integración
+
+### Next.js & React Server Components (RSC)
+*   **Límites de Componentes**: Los componentes son Server Components por defecto. Usa `"use client"` únicamente cuando sea estrictamente necesario.
+*   **Acciones del Servidor (Server Actions)**: Deben definirse en archivos separados con la directiva `"use server"` al principio del archivo. Nunca importes lógica de base de datos directa en componentes de cliente.
+*   **APIs Asíncronas (Next.js 15/16)**: Parámetros como `params`, `searchParams`, y utilidades como `cookies()` y `headers()` son asíncronas. Asegúrate de resolverlos con `await` antes de su uso para evitar advertencias y fallos de compilación.
+
+### Supabase & Base de Datos
+*   **Row Level Security (RLS)**: RLS debe estar habilitado en todas las tablas de la base de datos sin excepción.
+*   **Instanciación de Clientes**:
+    *   En componentes de servidor, acciones o rutas: usa el cliente de servidor creado a través de `@supabase/ssr`.
+    *   En componentes de cliente: usa `createBrowserClient` para operaciones de cliente seguras.
+*   **Integración**: Mapea siempre las claves foráneas en las consultas complejas y utiliza tipos generados por la CLI de Supabase para evitar errores de tipo en las consultas.
+
+### Estilo Visual (CSS Puro)
+*   **Tokens CSS**: Define todos los colores, espaciados y fuentes en `app/globals.css` como variables CSS nativas (`--color-primary`, `--font-main`).
+*   **Diseño Dinámico**: Aplica animaciones y transiciones de CSS optimizadas para el rendimiento (evita repintados innecesarios animando solo `transform` y `opacity`).
+
+---
+
+## 3. Rendimiento y Seguridad
+
+*   **Optimización de Carga**: Utiliza `next/image` para imágenes y `next/font` para tipografías. Implementa carga diferida (`next/dynamic`) para componentes pesados o interactivos secundarios (como el chat del agente).
+*   **Seguridad de API**: Nunca expongas claves privadas de Supabase (`service_role`) ni claves de APIs de LLMs en el cliente. Filtra siempre las variables de entorno para que solo las necesarias lleven el prefijo `NEXT_PUBLIC_`.
+*   **Pruebas**: Toda lógica crítica (cálculo de precios, disponibilidad de citas, flujos de reserva) debe contar con tests unitarios en Vitest v4.1.x usando mocks para simular respuestas de base de datos y APIs externas.
+
+---
+
+## 4. Orquestación de Agentes y Modelos de IA (Junio 2026)
+
+Cuando trabajes en este repositorio de manera autónoma o en par-programming con el usuario, sigue este modelo de orquestación para garantizar eficiencia y ahorro de tokens:
+
+### Selección de Modelos
+
+*   **Modelos Rápidos / Latencia Baja** (ej. `google/gemini-3.5-flash` o `anthropic/claude-haiku-4.5`):
+    *   **Cuándo usar**: Búsquedas en el código (`grep_search`, `list_dir`), lecturas rápidas de documentación, validaciones de sintaxis y ejecución de comandos de terminal.
+*   **Modelos de Razonamiento Avanzado y Programación**:
+    *   **Antigravity (Claude Sonnet 4.6)**:
+        *   **ID**: `anthropic/claude-sonnet-4.6`
+        *   **Cuándo usar**: Generación de lógica del lado del servidor, estructuración del chatbot, resolución de tipos de Supabase y desarrollo de tests.
+    *   **Cursor Pro (Claude Sonnet 4.8 / Claude Opus 4.8 / OpenAI o3)**:
+        *   **ID**: `anthropic/claude-sonnet-4.8` (si está disponible en el editor Cursor), `openai/o3` o `openai/gpt-5-pro`
+        *   **Cuándo usar**: Arquitectura de base de datos, optimización de algoritmos de reserva de turnos, depuración de middleware de autenticación y auditorías de seguridad del sistema.
+
+### Reglas de Subagentes
+*   Si una tarea requiere una investigación profunda de documentación o APIs de terceros (ej. Google Calendar API, WhatsApp Business API):
+    *   **Delega**: Invoca al subagente `research` con un rol y objetivo claros, permitiendo continuar con el desarrollo en el hilo principal.
+*   Si el agente entra en un bucle de error de tipos o compilación, se debe cambiar temporalmente a un modelo de razonamiento superior (como Claude Sonnet 4.8 en el chat de Cursor Pro u OpenAI o3) para desatascar la solución.
+
+---
+
+## 5. Principios de Validación del Agente (No Asumir / Verificar Siempre)
+
+*   **Prohibición de Asunciones**: El agente nunca debe asumir nombres de modelos, APIs, versiones de librerías ni comportamientos de código basados en su conocimiento interno pre-entrenado o desactualizado.
+*   **Fuentes de Verificación Obrigatórias**:
+    *   **Primer Nivel**: Código fuente del proyecto y archivos de configuración reales (`package.json`, `node_modules`).
+    *   **Segundo Nivel**: Documentación oficial y actualizada de los proveedores (ej. `ai-sdk.dev`, documentación de Next.js, API de Supabase).
+    *   **Tercer Nivel (Errores Complejos o Cambios de Stack)**: Búsquedas activas en la web, repositorios oficiales de GitHub, changelogs e incluso foros de la comunidad (como Reddit o StackOverflow) si se requiere conocer opiniones o soluciones a bugs recientes de integración.
+*   **Validaciones en Tiempo Real**: Antes de escribir integraciones con modelos, consulta activamente las APIs de proveedores o gateways (ej. Vercel AI Gateway) para listar los IDs de modelos disponibles en ese momento en lugar de usar strings fijos o recordar versiones de memoria.
