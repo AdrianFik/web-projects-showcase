@@ -11,6 +11,7 @@ Cada proyecto indica su tipo de desarrollo (ejemplo/demostración vs. producció
 | Proyecto | Tipo / Estado | Stack Tecnológico | Descripción |
 | :--- | :--- | :--- | :--- |
 | 💈 **[the-grooming-club/](the-grooming-club/)** | **Web de Ejemplo** | Next.js, Vanilla CSS, Vitest | Landing page interactiva y sistema de reservas para una barbería premium. |
+| 📖 **[el-eco-del-tiempo-landing/](el-eco-del-tiempo-landing/)** | **Web de Ejemplo** | Vite, HTML/CSS, JS | Landing page promocional para una novela de ciencia ficción con lector interactivo de capítulos. |
 
 ---
 
