@@ -1,11 +1,10 @@
-# Barbería Web - Sistema de Gestión de Citas y Agente de IA
+# Barbería Web - Sistema de Gestión de Citas
 
-Este es el repositorio del proyecto web, base de datos y agente de inteligencia artificial para la gestión automatizada de citas y servicios de la barbería (web_prueba).
+Este es el repositorio del proyecto web y base de datos para la gestión de citas y servicios de la barbería (web_prueba).
 
 ## Stack Tecnológico
 
 - **Frontend**: Next.js (App Router) con CSS Vanilla (CSS Modules)
-- **Agente de IA**: Vercel AI SDK (Gemini 3.5 / Claude Sonnet)
 - **Testing**: Vitest para pruebas unitarias de lógica de negocio y reservas
 
 ## Estructura de Carpetas

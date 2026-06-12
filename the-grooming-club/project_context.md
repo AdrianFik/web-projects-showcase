@@ -1,7 +1,7 @@
 # Contexto del Proyecto: Barbería Web
 
 ## Descripción General
-Proyecto web + Agente de IA + Base de datos para un negocio de Barbería y Estética Masculina (web_prueba).
+Proyecto web + Base de datos para un negocio de Barbería y Estética Masculina (web_prueba).
 
 ## Enlaces de Referencia
 - **Instagram**: [https://www.instagram.com/barberia_prueba_ejemplo](https://www.instagram.com/barberia_prueba_ejemplo) (pendiente definir cuenta real)
@@ -13,8 +13,6 @@ Proyecto web + Agente de IA + Base de datos para un negocio de Barbería y Esté
 - [ ] **Equipo y Disponibilidad**: ¿Cuál es el número de barberos disponibles, sus nombres/perfiles y sus horarios de trabajo semanales (turnos de mañana/tarde, días libres)?
 - [ ] **Diseño y Estilismo**: Definición del Logo y paleta de colores corporativos (sugerencia: gama de negros mate, grises antracita, dorados cepillados o maderas oscuras para un estilo industrial y premium).
 - [ ] **Multimedia**: Envío de fotografías del local, del equipo y de trabajos realizados para la galería.
-- [ ] **Canales del Asistente de IA**: Definir si el chatbot de atención e información al cliente estará integrado solo en la web, en web + WhatsApp, o se gestionará principalmente por WhatsApp para agilizar las reservas por texto.
-- [ ] **Tono de Comunicación**: ¿Desean que el chatbot tenga una personalidad moderna y cercana (ej. "hola amigo, ¿qué corte te apetece hoy?"), o una atención más formal y clásica?
 
 ## Preguntas Técnicas Pendientes (Aún no enviadas al cliente)
 - [ ] **Reserva con Pago de Seña**: ¿Se cobrará una seña o el total del servicio al reservar online para evitar cancelaciones de última hora (usando Stripe/Bizum), o el pago se realizará en su totalidad en el establecimiento físico?
@@ -34,7 +32,7 @@ Para garantizar una experiencia sin fallos (que no se reserven dos citas a la mi
 Las citas perdidas representan una pérdida directa de ingresos. Recomendamos integrar un flujo automatizado de recordatorios:
 - **Confirmación Inmediata**: Email o mensaje de WhatsApp en el momento de la reserva con los detalles y opción de añadir al calendario (Google/Apple).
 - **Recordatorio a las 24h y 2h antes**: Mensaje push o WhatsApp con las opciones rápidas de "Confirmar asistencia" o "Reagendar/Cancelar".
-- **Herramientas aconsejadas**: WhatsApp Business Cloud API o Twilio para envíos masivos y automatizaciones conversacionales con IA.
+- **Herramientas aconsejadas**: WhatsApp Business Cloud API o Twilio para envíos masivos y automatizaciones de notificaciones.
 
 ### Recursos de Skills Disponibles (Pendientes de Decisión)
 Para el desarrollo de integraciones complejas en la barbería, podemos instalar las siguientes habilidades preparadas:

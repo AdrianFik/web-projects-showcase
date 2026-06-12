@@ -10,7 +10,7 @@ Cada proyecto indica su tipo de desarrollo (ejemplo/demostración vs. producció
 
 | Proyecto | Tipo / Estado | Stack Tecnológico | Descripción |
 | :--- | :--- | :--- | :--- |
-| 💈 **[the-grooming-club/](the-grooming-club/)** | **Web de Ejemplo** | Next.js, Vanilla CSS, Vercel AI SDK, Vitest | Landing page interactiva y sistema de reservas asistido por un agente de Inteligencia Artificial para una barbería premium. |
+| 💈 **[the-grooming-club/](the-grooming-club/)** | **Web de Ejemplo** | Next.js, Vanilla CSS, Vitest | Landing page interactiva y sistema de reservas para una barbería premium. |
 
 ---
 
